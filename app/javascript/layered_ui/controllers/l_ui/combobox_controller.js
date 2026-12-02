@@ -14,7 +14,9 @@ import { Controller } from "@hotwired/stimulus"
 // instead of being filtered in the browser, and each response replaces the
 // list - cloned from the option <template> so remote options are built from the
 // same markup as server-rendered ones. Further pages are appended as the user
-// reaches the end of the list, by pointer and by keyboard alike.
+// reaches the end of the list, by pointer and by keyboard alike. The `url` can
+// be changed on a connected combobox, to repoint it at a different collection:
+// see urlValueChanged.
 //
 // Each selection carries its own hidden input, so the control submits with a
 // normal form post. Values that exist in the collection post under `name`;
@@ -73,12 +75,34 @@ export default class extends Controller {
     // id that aria-activedescendant might still be pointing at.
     this._optionSequence = 0
     this._refreshMoveControls()
+    this._connected = true
   }
 
   disconnect() {
+    this._connected = false
     clearTimeout(this._searchTimer)
     clearTimeout(this._busyTimer)
     this._abort()
+  }
+
+  // Repointing a connected combobox - a branch field whose endpoint depends on
+  // the repository chosen beside it, say. Everything fetched from the old
+  // address is dropped, along with any request still out to it, so the list
+  // can only ever show options from the current one: an open list refetches at
+  // once, a closed one when it is next opened. Selections are the user's
+  // answer rather than part of the list, so the tokens are left alone.
+  //
+  // Stimulus also reports the initial value, before connect() has run. That is
+  // not a change, and the first open fetches anyway, so it is ignored.
+  urlValueChanged() {
+    if (!this._connected) return
+
+    clearTimeout(this._searchTimer)
+    this._resetRemoteList()
+    this._setNotice(null)
+
+    if (this.isOpen && this.isRemote) this._scheduleSearch({ immediate: true })
+    this._filterOptions()
   }
 
   get isRemote() {
@@ -567,14 +591,7 @@ export default class extends Controller {
     // Below the threshold there is nothing worth asking the server, so the list
     // says what it is waiting for instead of showing stale results.
     if (this._belowThreshold) {
-      this._abort()
-      this._stopBusy()
-      this._loading = false
-      this._loadingMore = false
-      this._loadedTerm = null
-      this._page = 0
-      this._pages = 0
-      this._renderOptions([], { replace: true })
+      this._resetRemoteList()
       this._setNotice(this._text("minChars"))
       return
     }
@@ -584,6 +601,19 @@ export default class extends Controller {
     } else {
       this._searchTimer = setTimeout(() => this._search(term), SEARCH_DEBOUNCE)
     }
+  }
+
+  // Back to having fetched nothing: no options, no paging, no request out.
+  _resetRemoteList() {
+    this._abort()
+    this._stopBusy()
+    this._loading = false
+    this._loadingMore = false
+    this._loadedTerm = null
+    this._page = 0
+    this._pages = 0
+    this._count = 0
+    this._renderOptions([], { replace: true })
   }
 
   // Whether the loaded list stops short of the matches the server has.

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.29.0] - 2026-12-02
+
+### Added
+
+- A remote `l_ui_combobox` can be repointed after it has connected. Change `data-l-ui--combobox-url-value` on the controller element and the combobox drops the options it fetched from the old address, abandons any request in flight and resets paging, so it offers the new address's options: straight away if the list is open, otherwise the next time it is opened. Selections are left as they are. Previously the new address was ignored until the typed term changed.
+
 ## [0.28.2] - 2026-11-12
 
 ### Fixed
