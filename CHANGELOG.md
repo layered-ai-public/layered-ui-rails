@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.29.1] - 2026-12-02
+
+### Fixed
+
+- A modal's text now wraps when the modal is rendered inside an element that sets `white-space: nowrap`, such as a table cell or a tag row. A `<dialog>` inherits `white-space` from its DOM parent, so the body text ran off the edge of the modal on one line. `.l-ui-modal` now resets it.
+
 ## [0.29.0] - 2026-12-02
 
 ### Added
