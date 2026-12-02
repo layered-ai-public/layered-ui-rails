@@ -2655,7 +2655,7 @@ pre.l-ui-surface {
   @apply fixed inset-0
          w-screen h-screen max-w-none max-h-none md:w-full md:h-fit md:max-w-2xl md:max-h-[80vh]
          m-0 md:m-auto p-0
-         text-foreground
+         whitespace-normal text-foreground
          bg-background
          border-0 md:border md:border-border rounded-none md:rounded-sm;
 }
