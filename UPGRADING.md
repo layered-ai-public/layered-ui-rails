@@ -1,5 +1,33 @@
 # Upgrading
 
+## 0.30.0
+
+### Surfaces are bordered rather than filled by default
+
+`.l-ui-surface` now draws a border instead of a background. Previously it drew the subtle `bg-surface` background; that is now opt-in via the new `l-ui-surface--filled` modifier, which swaps the border for the background. This applies to every surface, including `pre.l-ui-surface` code blocks and `l-ui-surface--collapsible`.
+
+To keep the previous look, add `l-ui-surface--filled` to any surface that should show the background:
+
+```html
+<!-- Before: bare surface drew a background; it now draws a border -->
+<div class="l-ui-surface">...</div>
+
+<!-- After: opt in to the background -->
+<div class="l-ui-surface l-ui-surface--filled">...</div>
+```
+
+`l-ui-surface--highlighted` is unchanged - it sets its own background, carries no visible border, and does not need `--filled`.
+
+### `l-ui-surface--collapsible-highlighted` is removed
+
+Collapsible surfaces now take the same background modifiers as any other surface, so the combined modifier is gone. Replace it with `--collapsible` plus `--highlighted`:
+
+| Old class                               | New classes                                             |
+| --------------------------------------- | ------------------------------------------------------- |
+| `l-ui-surface--collapsible-highlighted` | `l-ui-surface--collapsible l-ui-surface--highlighted`   |
+
+A bare `l-ui-surface--collapsible` follows the new default too: bordered, no background. Add `l-ui-surface--filled` to keep its previous look.
+
 ## 0.27.0
 
 ### The search box can search as you type
