@@ -1389,8 +1389,7 @@
 .l-ui-surface {
   @apply overflow-x-auto
          p-4
-         bg-surface
-         rounded-sm;
+         border border-border rounded-sm;
 }
 
 @layer base {
@@ -1407,21 +1406,21 @@ pre.l-ui-surface {
   }
 }
 
+/* The background variants replace the border rather than adding to it. The border stays in the
+   box (transparent) so every variant keeps the same dimensions. */
+.l-ui-surface--filled {
+  @apply bg-surface
+         border-transparent;
+}
+
 .l-ui-surface--highlighted {
-  @apply bg-surface-highlighted;
+  @apply bg-surface-highlighted
+         border-transparent;
 }
 
 .l-ui-surface--collapsible {
   @apply p-0;
-}
 
-.l-ui-surface--collapsible-highlighted {
-  @apply p-0
-         bg-surface-highlighted;
-}
-
-.l-ui-surface--collapsible,
-.l-ui-surface--collapsible-highlighted {
   &[open] > .l-ui-surface__summary .l-ui-surface__chevron {
     @apply rotate-90;
   }

@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.30.0] - 2026-12-03
+
+### Breaking
+
+- `.l-ui-surface` now draws a border instead of a background by default. Add the new `l-ui-surface--filled` modifier to restore the `bg-surface` background (in place of the border). `l-ui-surface--highlighted` is unchanged. See [UPGRADING.md](UPGRADING.md).
+- `l-ui-surface--collapsible-highlighted` is removed. Collapsible surfaces take the same background modifiers as any other surface: use `l-ui-surface--collapsible l-ui-surface--highlighted` (or `--filled`).
+
+### Added
+
+- `l-ui-surface--filled` modifier for a surface with the subtle `bg-surface` background in place of the default border.
+
 ## [0.29.1] - 2026-12-02
 
 ### Fixed
