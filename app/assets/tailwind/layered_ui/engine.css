@@ -41,6 +41,11 @@
 /*
  * Color tokens (full oklch() values, e.g. "oklch(0.7 0.15 240)")
  *
+ * Neutral tint: --l-ui-hue and --l-ui-chroma tint every neutral below (and the
+ *          default near-black accent). Chroma 0 is pure grey. Set them in :root,
+ *          and again in .dark to give dark mode its own hue. The page background
+ *          moves slightly off pure white / black as chroma rises so it can carry
+ *          the tint.
  * Tier 1 - Accent: --accent, --accent-foreground
  * Tier 2 - Full palette: background, foreground, border, surface, etc.
  *          Also includes --button-primary-bg and --button-primary-text which
@@ -54,18 +59,21 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* Neutral tint - hue (0-360) and chroma (0 = grey; keep at or below 0.06) of the neutrals */
+    --l-ui-hue: 0;
+    --l-ui-chroma: 0;
     /* Tier 1 - Accent */
-    --accent: oklch(0.2044 0 0);
+    --accent: oklch(0.2044 var(--l-ui-chroma) var(--l-ui-hue));
     --accent-foreground: oklch(1 0 0);
     /* Tier 2 - Full palette */
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.2484 0 0);
-    --foreground-muted: oklch(0.4089 0 0);
-    --border: oklch(0.9312 0 0);
-    --border-control: oklch(0.6409 0 0);
-    --ring: oklch(0.2484 0 0);
-    --surface: oklch(0.9696 0 0);
-    --surface-highlighted: oklch(0.9312 0 0);
+    --background: oklch(calc(1 - var(--l-ui-chroma) * 0.5) calc(var(--l-ui-chroma) * 0.25) var(--l-ui-hue));
+    --foreground: oklch(0.2484 var(--l-ui-chroma) var(--l-ui-hue));
+    --foreground-muted: oklch(0.4089 var(--l-ui-chroma) var(--l-ui-hue));
+    --border: oklch(0.9312 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
+    --border-control: oklch(0.6409 var(--l-ui-chroma) var(--l-ui-hue));
+    --ring: var(--foreground);
+    --surface: oklch(0.9696 calc(var(--l-ui-chroma) * 0.5) var(--l-ui-hue));
+    --surface-highlighted: oklch(0.9312 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
     --button-primary-bg: var(--accent);
     --button-primary-text: var(--accent-foreground);
     --button-primary-icon: var(--button-primary-text);
@@ -116,16 +124,16 @@
     color-scheme: dark;
     /* Tier 1 - Accent */
     --accent: oklch(1 0 0);
-    --accent-foreground: oklch(0.2044 0 0);
+    --accent-foreground: oklch(0.2044 var(--l-ui-chroma) var(--l-ui-hue));
     /* Tier 2 - Full palette */
-    --background: oklch(0 0 0);
-    --foreground: oklch(0.9157 0 0);
-    --foreground-muted: oklch(0.7733 0 0);
-    --border: oklch(0.2801 0 0);
-    --border-control: oklch(0.5103 0 0);
-    --ring: oklch(0.9157 0 0);
-    --surface: oklch(0.193 0 0);
-    --surface-highlighted: oklch(0.2801 0 0);
+    --background: oklch(calc(var(--l-ui-chroma) * 3) calc(var(--l-ui-chroma) * 0.5) var(--l-ui-hue));
+    --foreground: oklch(0.9157 calc(var(--l-ui-chroma) * 0.5) var(--l-ui-hue));
+    --foreground-muted: oklch(0.7733 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
+    --border: oklch(0.2801 var(--l-ui-chroma) var(--l-ui-hue));
+    --border-control: oklch(0.5103 var(--l-ui-chroma) var(--l-ui-hue));
+    --ring: var(--foreground);
+    --surface: oklch(0.193 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
+    --surface-highlighted: oklch(0.2801 var(--l-ui-chroma) var(--l-ui-hue));
     --button-primary-bg: var(--accent);
     --button-primary-text: var(--accent-foreground);
     --button-primary-icon: var(--button-primary-text);

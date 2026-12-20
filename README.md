@@ -121,8 +121,9 @@ Then update your application layout to render the engine layout. Place any `cont
 
 ## Customising theme tokens
 
-All colors are CSS custom properties on `:root` using a two-tier system:
+All colors are CSS custom properties on `:root`, customised in layers:
 
+- **Neutral tint:** Set `--l-ui-hue` (0-360) and `--l-ui-chroma` (0 = pure grey, keep at or below 0.06) to tint every neutral at once. Set them again in `.dark` to give dark mode its own hue.
 - **Tier 1 - Accent:** Set `--accent` and `--accent-foreground` for quick branding.
 - **Tier 2 - Full palette:** Override any individual token. Includes `--button-primary-bg` and `--button-primary-text` which default to the accent pair but can be overridden independently (e.g. a pink accent that needs white button text in dark mode).
 

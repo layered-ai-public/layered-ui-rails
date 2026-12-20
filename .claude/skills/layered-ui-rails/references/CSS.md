@@ -532,6 +532,14 @@ Always combine the base block with one size modifier (e.g. `class="l-ui-icon l-u
 
 All color values are full CSS colors - `oklch()` is recommended for perceptually uniform mixing and consistent contrast (e.g. `oklch(0.58 0.19 255)`), but `#hex`, `rgb()`, and keywords also work. Override after importing the engine CSS. A converter such as https://oklch.com/ can help translate from hex/rgb.
 
+Neutral tint (tints every neutral - backgrounds, surfaces, borders, text - at once; set again in `.dark` for a different dark-mode hue):
+```
+--l-ui-hue     Hue of the neutrals, 0-360 (default 0)
+--l-ui-chroma  Tint strength (default 0 = pure grey; keep at or below 0.06 for WCAG 2.2 AA)
+```
+
+Tokens overridden individually in Tier 2 are not tinted. The page background moves slightly off pure white/black as chroma rises.
+
 Tier 1 - Accent (quick branding):
 ```
 --accent             Primary action color
