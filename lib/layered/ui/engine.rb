@@ -38,6 +38,7 @@ module Layered
           helper Layered::Ui::HeaderHelper
           helper Layered::Ui::ModalHelper
           helper Layered::Ui::PopoverHelper
+          helper Layered::Ui::ProgressHelper
           helper Layered::Ui::RansackHelper
           helper Layered::Ui::TagHelper
         end

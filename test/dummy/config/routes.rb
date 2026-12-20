@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   get "notices", to: "pages#notices"
   get "badges", to: "pages#badges"
   get "tags", to: "pages#tags"
+  get "progress", to: "pages#progress"
   get "links", to: "pages#links"
   get "surfaces", to: "pages#surfaces"
   get "hero", to: "pages#hero"

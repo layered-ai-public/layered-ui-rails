@@ -182,6 +182,7 @@ Quick reference:
 | `l_ui_authentication` | Default header login/register buttons (Devise) |
 | `l_ui_navigation_toggle` | Default header sidebar toggle button |
 | `l_ui_popover(id: nil, placement: :bottom, align: :start, container: {})` | Floating panel anchored to a trigger, built on the native `popover` attribute |
+| `l_ui_progress(label:, value: nil, max: 100, show_label: false, size: nil)` | Progress bar: finite when `value` is given, infinite (looping) when it is omitted; `label` is the required accessible name |
 | `l_ui_tag(rounded: false, container: {})` | Interactive tag built from segments (`t.text`, `t.button`, `t.link`, `t.remove`) with an optional attached popover (`t.popover`); `rounded: true` for a pill shape |
 
 ## CSS classes
@@ -201,6 +202,7 @@ Key components:
 | Forms | `.l-ui-form`, `.l-ui-form__group`, `.l-ui-form__field`, `.l-ui-label`, `.l-ui-select` |
 | Tables | `.l-ui-table`, `.l-ui-table__header`, `.l-ui-table__cell`, `--primary`, `--action`, `.l-ui-table__action`, `--danger` |
 | Badges | `.l-ui-badge`, `--rounded`, `--default`, `--success`, `--warning`, `--danger` |
+| Progress | `.l-ui-progress`, `--indeterminate`, `--small`, `--large`, `__header`, `__label`, `__value`, `__track`, `__bar` |
 | Tags | `.l-ui-tag`, `--rounded`, `__text`, `__button`, `__remove` |
 | Notices | `.l-ui-notice` (base), `--success`, `--warning`, `--error` |
 | Tabs | `.l-ui-tabs`, `.l-ui-tabs__list`, `.l-ui-tabs__tab`, `--active` |

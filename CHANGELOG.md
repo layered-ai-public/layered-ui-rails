@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.31.0] - 2026-12-20
+
+### Added
+
+- Progress bars (`l-ui-progress`): finite, filling to a value, or infinite, looping to show work is under way. The `l_ui_progress` helper takes a required `label:` (the bar's accessible name), an optional `value:` and `max:` (omit `value` for an infinite bar), `show_label:` to show the label and percentage above the bar, and `size:` (`:small` or `:large`). The infinite bar (`l-ui-progress--indeterminate`) becomes a static striped bar under reduced motion.
+
 ## [0.30.0] - 2026-12-03
 
 ### Breaking

@@ -1,0 +1,256 @@
+<%= l_ui_title_bar(
+  title: "Progress",
+  breadcrumbs: [
+    ["Home", root_path]
+  ]
+) %>
+
+<p class="mt-4">Progress bars for work that takes a while: finite when you know how far along it is, infinite when you only know it is under way.</p>
+
+<h2 class="mt-8 l-ui-heading--section">Finite progress</h2>
+
+<p class="mt-4">Pass a <code>value</code> and the bar fills to that point. <code>max</code> defaults to 100; the value is clamped to the range. The <code>label</code> is always required - it is the bar's accessible name, even when it is not shown.</p>
+
+<div class="mt-4 max-w-md space-y-4">
+  <%= l_ui_progress label: "Uploading report", value: 0 %>
+  <%= l_ui_progress label: "Importing contacts", value: 40 %>
+  <%= l_ui_progress label: "Storage used", value: 6, max: 8 %>
+  <%= l_ui_progress label: "Export complete", value: 100 %>
+</div>
+
+<div class="mt-6" data-controller="l-ui--modal">
+  <button class="l-ui-button l-ui-button--outline l-ui-button--small" data-action="l-ui--modal#open">View code</button>
+  <dialog class="l-ui-modal" data-l-ui--modal-target="dialog" data-action="click->l-ui--modal#closeOnBackdrop" aria-labelledby="modal-progress-finite-heading">
+    <div class="l-ui-modal__header">
+      <h3 id="modal-progress-finite-heading">Finite progress</h3>
+      <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
+        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+      </button>
+    </div>
+    <div class="l-ui-modal__body">
+      <pre class="l-ui-surface"><code>&lt;%= l_ui_progress label: "Uploading report", value: 0 %&gt;
+&lt;%= l_ui_progress label: "Importing contacts", value: 40 %&gt;
+&lt;%= l_ui_progress label: "Storage used", value: 6, max: 8 %&gt;
+&lt;%= l_ui_progress label: "Export complete", value: 100 %&gt;</code></pre>
+    </div>
+  </dialog>
+</div>
+
+<h2 class="mt-8 l-ui-heading--section">Infinite progress</h2>
+
+<p class="mt-4">Leave <code>value</code> out for an infinite bar, which loops to show that work is under way without saying how much is left. Where the visitor has asked for reduced motion, the loop is replaced by a static striped bar.</p>
+
+<div class="mt-4 max-w-md space-y-4">
+  <%= l_ui_progress label: "Loading results" %>
+</div>
+
+<div class="mt-6" data-controller="l-ui--modal">
+  <button class="l-ui-button l-ui-button--outline l-ui-button--small" data-action="l-ui--modal#open">View code</button>
+  <dialog class="l-ui-modal" data-l-ui--modal-target="dialog" data-action="click->l-ui--modal#closeOnBackdrop" aria-labelledby="modal-progress-infinite-heading">
+    <div class="l-ui-modal__header">
+      <h3 id="modal-progress-infinite-heading">Infinite progress</h3>
+      <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
+        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+      </button>
+    </div>
+    <div class="l-ui-modal__body">
+      <pre class="l-ui-surface"><code>&lt;%= l_ui_progress label: "Loading results" %&gt;</code></pre>
+    </div>
+  </dialog>
+</div>
+
+<h2 class="mt-8 l-ui-heading--section">Visible label</h2>
+
+<p class="mt-4">Set <code>show_label</code> to show the label above the bar. A finite bar shows its percentage alongside.</p>
+
+<div class="mt-4 max-w-md space-y-4">
+  <%= l_ui_progress label: "Uploading report", value: 40, show_label: true %>
+  <%= l_ui_progress label: "Loading results", show_label: true %>
+</div>
+
+<div class="mt-6" data-controller="l-ui--modal">
+  <button class="l-ui-button l-ui-button--outline l-ui-button--small" data-action="l-ui--modal#open">View code</button>
+  <dialog class="l-ui-modal" data-l-ui--modal-target="dialog" data-action="click->l-ui--modal#closeOnBackdrop" aria-labelledby="modal-progress-label-heading">
+    <div class="l-ui-modal__header">
+      <h3 id="modal-progress-label-heading">Visible label</h3>
+      <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
+        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+      </button>
+    </div>
+    <div class="l-ui-modal__body">
+      <pre class="l-ui-surface"><code>&lt;%= l_ui_progress label: "Uploading report", value: 40, show_label: true %&gt;
+&lt;%= l_ui_progress label: "Loading results", show_label: true %&gt;</code></pre>
+    </div>
+  </dialog>
+</div>
+
+<h2 class="mt-8 l-ui-heading--section">Sizes</h2>
+
+<p class="mt-4">The bar is 8px tall by default. Use <code>size: :small</code> for a slimmer bar or <code>size: :large</code> for a heavier one.</p>
+
+<div class="mt-4 max-w-md space-y-4">
+  <%= l_ui_progress label: "Small", value: 40, size: :small, show_label: true %>
+  <%= l_ui_progress label: "Regular", value: 40, show_label: true %>
+  <%= l_ui_progress label: "Large", value: 40, size: :large, show_label: true %>
+</div>
+
+<div class="mt-6" data-controller="l-ui--modal">
+  <button class="l-ui-button l-ui-button--outline l-ui-button--small" data-action="l-ui--modal#open">View code</button>
+  <dialog class="l-ui-modal" data-l-ui--modal-target="dialog" data-action="click->l-ui--modal#closeOnBackdrop" aria-labelledby="modal-progress-sizes-heading">
+    <div class="l-ui-modal__header">
+      <h3 id="modal-progress-sizes-heading">Sizes</h3>
+      <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
+        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+      </button>
+    </div>
+    <div class="l-ui-modal__body">
+      <pre class="l-ui-surface"><code>&lt;%= l_ui_progress label: "Small", value: 40, size: :small, show_label: true %&gt;
+&lt;%= l_ui_progress label: "Regular", value: 40, show_label: true %&gt;
+&lt;%= l_ui_progress label: "Large", value: 40, size: :large, show_label: true %&gt;</code></pre>
+    </div>
+  </dialog>
+</div>
+
+<h2 class="mt-8 l-ui-heading--section">Without the helper</h2>
+
+<p class="mt-4">The helper renders plain markup you can write by hand. Set <code>--l-ui-progress-value</code> to a percentage for a finite bar and keep <code>aria-valuenow</code> in step with it; to update a bar in place, change both.</p>
+
+<div class="mt-4 max-w-md space-y-4">
+  <div class="l-ui-progress" style="--l-ui-progress-value: 40%">
+    <div class="l-ui-progress__track" role="progressbar" aria-label="Uploading report"
+         aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+      <div class="l-ui-progress__bar"></div>
+    </div>
+  </div>
+
+  <div class="l-ui-progress l-ui-progress--indeterminate">
+    <div class="l-ui-progress__track" role="progressbar" aria-label="Loading results">
+      <div class="l-ui-progress__bar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6" data-controller="l-ui--modal">
+  <button class="l-ui-button l-ui-button--outline l-ui-button--small" data-action="l-ui--modal#open">View code</button>
+  <dialog class="l-ui-modal" data-l-ui--modal-target="dialog" data-action="click->l-ui--modal#closeOnBackdrop" aria-labelledby="modal-progress-markup-heading">
+    <div class="l-ui-modal__header">
+      <h3 id="modal-progress-markup-heading">Without the helper</h3>
+      <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
+        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+      </button>
+    </div>
+    <div class="l-ui-modal__body">
+      <pre class="l-ui-surface"><code>&lt;div class="l-ui-progress" style="--l-ui-progress-value: 40%"&gt;
+  &lt;div class="l-ui-progress__track" role="progressbar" aria-label="Uploading report"
+       aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"&gt;
+    &lt;div class="l-ui-progress__bar"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="l-ui-progress l-ui-progress--indeterminate"&gt;
+  &lt;div class="l-ui-progress__track" role="progressbar" aria-label="Loading results"&gt;
+    &lt;div class="l-ui-progress__bar"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </dialog>
+</div>
+
+<h2 class="mt-8 l-ui-heading--section">Helper options</h2>
+
+<div class="l-ui-table-container mt-4">
+  <table class="l-ui-table">
+    <caption class="l-ui-sr-only">l_ui_progress options</caption>
+    <thead class="l-ui-table__header">
+      <tr>
+        <th class="l-ui-table__header-cell" scope="col">Option</th>
+        <th class="l-ui-table__header-cell" scope="col">Type</th>
+        <th class="l-ui-table__header-cell" scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody class="l-ui-table__body">
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>label:</code></th>
+        <td class="l-ui-table__cell">String</td>
+        <td class="l-ui-table__cell">Required. Accessible name for the bar; also the visible label when <code>show_label</code> is set</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>value:</code></th>
+        <td class="l-ui-table__cell">Numeric</td>
+        <td class="l-ui-table__cell">Current progress, clamped to 0..max. Leave out for an infinite bar</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>max:</code></th>
+        <td class="l-ui-table__cell">Numeric</td>
+        <td class="l-ui-table__cell">Value that counts as complete. Defaults to 100</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>show_label:</code></th>
+        <td class="l-ui-table__cell">Boolean</td>
+        <td class="l-ui-table__cell">Show the label above the bar, with the percentage alongside for a finite bar. Defaults to false</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>size:</code></th>
+        <td class="l-ui-table__cell">Symbol</td>
+        <td class="l-ui-table__cell"><code>:small</code> or <code>:large</code>. Defaults to the regular height</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>**options</code></th>
+        <td class="l-ui-table__cell">Hash</td>
+        <td class="l-ui-table__cell">Extra HTML attributes for the wrapping element</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="mt-8 l-ui-heading--section">CSS classes</h2>
+
+<div class="l-ui-table-container mt-4">
+  <table class="l-ui-table">
+    <caption class="l-ui-sr-only">Progress CSS classes</caption>
+    <thead class="l-ui-table__header">
+      <tr>
+        <th class="l-ui-table__header-cell" scope="col">Class</th>
+        <th class="l-ui-table__header-cell" scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody class="l-ui-table__body">
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress</code></th>
+        <td class="l-ui-table__cell">Wrapper; set <code>--l-ui-progress-value</code> on it for a finite bar</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress--indeterminate</code></th>
+        <td class="l-ui-table__cell">Infinite bar that loops instead of filling</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress--small</code></th>
+        <td class="l-ui-table__cell">Slimmer 4px bar</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress--large</code></th>
+        <td class="l-ui-table__cell">Heavier 12px bar</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress__header</code></th>
+        <td class="l-ui-table__cell">Optional row above the bar holding the visible label and value</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress__label</code></th>
+        <td class="l-ui-table__cell">Visible label</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress__value</code></th>
+        <td class="l-ui-table__cell">Visible percentage</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress__track</code></th>
+        <td class="l-ui-table__cell">The bar's track; carries <code>role="progressbar"</code> and the ARIA attributes</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>l-ui-progress__bar</code></th>
+        <td class="l-ui-table__cell">The filled part of the bar</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
