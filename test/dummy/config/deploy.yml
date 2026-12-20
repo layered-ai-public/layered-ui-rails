@@ -24,6 +24,7 @@ ssh:
   user: root
   keys:
     - <%= ENV["KAMAL_SSH_KEY"] || "~/.ssh/id_rsa" %>
+  keys_only: <%= !ENV["KAMAL_SSH_KEY"].to_s.empty? %>
 
 builder:
   arch: amd64

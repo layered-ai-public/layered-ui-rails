@@ -242,7 +242,7 @@ The dummy app can be deployed with [Kamal](https://kamal-deploy.org). Set the re
 cd test/dummy
 export KAMAL_DEPLOY_IP=<server-ip>
 export KAMAL_DEPLOY_DOMAIN=<domain>
-export KAMAL_SSH_KEY=<path-to-ssh-key>
+export KAMAL_SSH_KEY=<path-to-ssh-key> # optional; omit when the key is served by an SSH agent
 kamal deploy
 ```
 
