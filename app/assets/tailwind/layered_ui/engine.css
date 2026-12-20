@@ -1987,6 +1987,81 @@ pre.l-ui-surface {
          bg-error-bg;
 }
 
+/* Progress */
+
+/* A finite bar fills to --l-ui-progress-value (set inline, e.g. "40%"); an
+   indeterminate one loops instead. The role and accessible name live on the
+   track, so the bare bar and the labelled one share the same markup. */
+.l-ui-progress {
+  @apply flex flex-col
+         w-full
+         gap-1.5;
+}
+
+.l-ui-progress__header {
+  @apply flex items-baseline justify-between
+         gap-4
+         text-sm;
+}
+
+.l-ui-progress__label {
+  @apply font-manrope font-bold text-foreground;
+}
+
+.l-ui-progress__value {
+  @apply tabular-nums text-foreground-muted;
+}
+
+/* Matches the switch track, which keeps the unfilled part of the bar at 3:1
+   against both the page and the fill. */
+.l-ui-progress__track {
+  @apply overflow-hidden
+         w-full h-2
+         bg-border-control
+         rounded-full;
+}
+
+.l-ui-progress--small .l-ui-progress__track {
+  @apply h-1;
+}
+
+.l-ui-progress--large .l-ui-progress__track {
+  @apply h-3;
+}
+
+.l-ui-progress__bar {
+  @apply h-full
+         bg-accent
+         rounded-full
+         transition-[width] duration-300 ease-out;
+  width: var(--l-ui-progress-value, 0%);
+}
+
+@keyframes l-ui-progress-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+.l-ui-progress--indeterminate .l-ui-progress__bar {
+  width: 40%;
+  animation: l-ui-progress-slide 1.5s ease-in-out infinite;
+}
+
+/* A bar parked part-way along would read as a finite value, so with motion
+   turned down the whole track is striped instead: still plainly busy, and
+   plainly not a measurement. */
+@media (prefers-reduced-motion: reduce) {
+  .l-ui-progress--indeterminate .l-ui-progress__bar {
+    width: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--accent) 0 0.5rem,
+      transparent 0.5rem 1rem
+    );
+    animation: none;
+  }
+}
+
 /* Tags */
 
 /* An interactive tag - e.g. an email recipient or an active filter. Related

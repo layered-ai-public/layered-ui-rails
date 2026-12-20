@@ -279,6 +279,24 @@ Always combine the base block with one variant modifier (e.g. `class="l-ui-notic
 
 Always combine the base block with a modifier, e.g. `<span class="l-ui-badge l-ui-badge--success">`.
 
+## Progress
+
+Progress bar: finite (fills to a value) or infinite (loops). Prefer the `l_ui_progress` helper (see HELPERS.md).
+
+```
+.l-ui-progress                 Wrapper (div); set --l-ui-progress-value (e.g. "40%") inline for a finite bar
+.l-ui-progress--indeterminate  Infinite bar that loops instead of filling; a static striped bar under reduced motion
+.l-ui-progress--small          Slimmer 4px bar (default is 8px)
+.l-ui-progress--large          Heavier 12px bar
+.l-ui-progress__header         Optional row above the bar for the visible label and value; aria-hidden, as the track carries both
+.l-ui-progress__label          Visible label (span)
+.l-ui-progress__value          Visible percentage (span)
+.l-ui-progress__track          Track (div); carries role="progressbar", aria-label, and for a finite bar aria-valuenow/min/max
+.l-ui-progress__bar            Filled part of the bar (div inside the track)
+```
+
+The track always needs an accessible name (`aria-label`). An infinite bar has no `aria-valuenow`. To update a finite bar in place, change `--l-ui-progress-value` and `aria-valuenow` together; the width animates.
+
 ## Tags
 
 Interactive tag - e.g. an email recipient or an active filter. A badge is a static styled span; a tag is a container with separately interactive segments.

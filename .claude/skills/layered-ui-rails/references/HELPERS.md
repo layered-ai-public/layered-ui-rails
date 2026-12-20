@@ -422,6 +422,27 @@ For a list of actions (e.g. a "more" menu on a table row), wrap the items in a `
     }) %>
 ```
 
+## Progress
+
+```ruby
+l_ui_progress(label:, value: nil, max: 100, show_label: false, size: nil, **options)
+```
+
+Renders a progress bar (`class="l-ui-progress"`). With a `value` it is finite and fills to that point; without one it is infinite and loops (a static striped bar under reduced motion).
+
+- `label` (String, required) - the bar's accessible name (`aria-label`); also the visible label when `show_label` is set
+- `value` (Numeric, optional) - current progress, clamped to `0..max`. Omit for an infinite bar
+- `max` (Numeric, default `100`) - the value that counts as complete
+- `show_label` (Boolean, default `false`) - show the label above the bar, with the rounded percentage alongside for a finite bar
+- `size` (Symbol, optional) - `:small` (4px) or `:large` (12px); default height is 8px
+- `**options` - extra HTML attributes for the wrapping `<div>` (e.g. `id:`, `class:`, `data:`)
+
+```erb
+<%= l_ui_progress label: "Uploading report", value: 40 %>
+<%= l_ui_progress label: "Loading results" %>
+<%= l_ui_progress label: "Storage used", value: 6, max: 8, show_label: true, size: :large %>
+```
+
 ## Tag
 
 ```ruby

@@ -21,6 +21,9 @@ class PagesController < ApplicationController
   def tags
   end
 
+  def progress
+  end
+
   def links
   end
 
