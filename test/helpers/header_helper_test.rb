@@ -3,7 +3,12 @@ require "test_helper"
 class HeaderHelperTest < ActionView::TestCase
   include Layered::Ui::HeaderHelper
 
-  teardown { Layered::Ui.app_name = nil }
+  setup do
+    @app_name = Layered::Ui.app_name
+    Layered::Ui.app_name = nil
+  end
+
+  teardown { Layered::Ui.app_name = @app_name }
 
   test "the app's name comes from the Rails module until one is set" do
     assert_equal "Dummy", l_ui_app_name
