@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.31.1] - 2026-12-30
+
+### Changed
+
+- The README, gem description and agent skill describe the components as accessible, with WCAG 2.2 AA as the target, to help you get ready for a manual audit
+- The comments in the generated `layered_ui_overrides.css`, and the docs, describe the 0.06 chroma limit as guidance. Check the contrast of the colours you choose
+
 ## [0.31.0] - 2026-12-30
 
 ### Added
