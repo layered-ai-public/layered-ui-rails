@@ -1,9 +1,11 @@
-# Accessibility audit - opus-4-7
+# Accessibility review - opus-4-7
+
+An AI review of the code against WCAG 2.2 AA, to help prepare for a manual audit.
 
 Date: 2026-05-09
 Standard: WCAG 2.2 AA
 Project: layered-ui-rails
-Auditor: Claude Opus 4.7 (1M)
+Reviewer: Claude Opus 4.7 (1M)
 
 ## First-principles framing
 
@@ -53,11 +55,11 @@ markup beyond the dummy reference).
 
 Overall grade: **A+ (98/100)**
 
-Conformance status (within assessed scope):
-- **WCAG 2.2 AA: fully conformant**. All previously raised advisories have
-  been resolved; no open advisories remain.
+Result (within assessed scope):
+- All previously raised advisories have been resolved; no open advisories
+  remain.
 
-## Conformance summary
+## Review summary
 
 Passing surfaces:
 
@@ -225,4 +227,4 @@ do not regress silently:
   invocation - documented, equivalent, and announced via
   `aria-keyshortcuts`.
 - Generic submit labels (`Continue`, `Save`, `Create`) - acceptable
-  given heading context; not pursued in this audit.
+  given heading context; not pursued in this review.
