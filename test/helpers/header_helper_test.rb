@@ -30,6 +30,11 @@ class HeaderHelperTest < ActionView::TestCase
     assert_select ".l-ui-header__name", count: 0
   end
 
+  test "only a logo file that exists is used" do
+    assert_includes l_ui_logo_image(:light), "logo_light"
+    assert_nil l_ui_logo_image(:missing)
+  end
+
   test "a theme without a logo falls back to the name" do
     without_logo_files
     view.content_for(:l_ui_logo_light, "logo")

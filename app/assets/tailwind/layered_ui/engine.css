@@ -1015,7 +1015,8 @@
 }
 
 /* Hides an icon with no shape, which would otherwise be a solid square. */
-.l-ui-icon--mask {
+.l-ui-icon--mask,
+.l-ui-button--primary .l-ui-icon--mask {
   -webkit-mask-image: var(--l-ui-icon-src, linear-gradient(transparent, transparent));
           mask-image: var(--l-ui-icon-src, linear-gradient(transparent, transparent));
 }

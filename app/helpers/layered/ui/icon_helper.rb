@@ -20,7 +20,7 @@ module Layered
       # - Anything else is passed to the span (e.g. data:, style:).
       def l_ui_icon(name, size: :sm, **options)
         name = name.to_s
-        bare = name.exclude?(".")
+        bare = !name.match?(/\.(svg|png|webp)\z/i)
         path = bare ? "layered_ui/icon_#{name}.svg" : name
         source = "--l-ui-icon-src: url(#{asset_path(path).to_json})"
 

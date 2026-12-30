@@ -22,7 +22,7 @@ module Layered
       # The gem doesn't ship a logo.
       def l_ui_logo_image(theme)
         path = "layered_ui/logo_#{theme}.svg"
-        return unless Rails.application.assets.load_path.find(path)
+        return if Rails.application.config.assets.paths.none? { |directory| File.exist?(File.join(directory, path)) }
 
         image_tag(path, alt: "", class: "l-ui-header__logo l-ui-header__logo--#{theme}")
       end

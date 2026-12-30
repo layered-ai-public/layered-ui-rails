@@ -25,6 +25,10 @@ class IconHelperTest < ActionView::TestCase
     assert_match %r{url\(&quot;[^&]*/icon_puzzle[^&]*\.svg}, l_ui_icon("icon_puzzle.svg")
   end
 
+  test "takes a name with a dot in it" do
+    assert_includes l_ui_icon("node.js"), "layered_ui/icon_node.js.svg"
+  end
+
   test "keeps a caller's size, classes, styles and data" do
     icon = Nokogiri::HTML5.fragment(l_ui_icon("close", size: :md, class: "mine", style: "display: none;", data: { role: "x" })).at_css("span")
 
