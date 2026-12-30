@@ -37,6 +37,26 @@ module Layered
              */
 
             /* ----------------------------------------------------------------
+             * Neutral tint
+             *
+             * Tint everything (backgrounds, surfaces, borders, text, icons and
+             * primary buttons) with one hue. --l-ui-hue is 0-360; --l-ui-chroma is the strength
+             * (0 = pure grey; keep at or below 0.06 to stay within WCAG 2.2
+             * AA contrast). Set them again in .dark to give dark mode its own
+             * hue. Tokens you override individually below are not tinted.
+             * ---------------------------------------------------------------- */
+
+            :root {
+              /* --l-ui-hue: 250; */
+              /* --l-ui-chroma: 0.03; */
+            }
+
+            .dark {
+              /* --l-ui-hue: 250; */
+              /* --l-ui-chroma: 0.03; */
+            }
+
+            /* ----------------------------------------------------------------
              * Tier 1 - Accent color
              *
              * Set a single brand color. Primary buttons, active tabs, and

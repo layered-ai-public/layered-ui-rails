@@ -7,6 +7,6 @@
   aria-label="Toggle dark mode"
   aria-pressed="false"
 >
-  <%= image_tag "layered_ui/icon_moon.svg", alt: "", class: "l-ui-icon l-ui-icon--sm l-ui-theme-toggle__icon l-ui-theme-toggle__icon--light", aria: { hidden: true } %>
-  <%= image_tag "layered_ui/icon_sun.svg", alt: "", class: "l-ui-icon l-ui-icon--sm l-ui-theme-toggle__icon l-ui-theme-toggle__icon--dark", aria: { hidden: true } %>
+  <%= l_ui_icon "moon", class: "l-ui-theme-toggle__icon l-ui-theme-toggle__icon--light" %>
+  <%= l_ui_icon "sun", class: "l-ui-theme-toggle__icon l-ui-theme-toggle__icon--dark" %>
 </button>

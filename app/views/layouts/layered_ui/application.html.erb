@@ -1,28 +1,9 @@
 <!DOCTYPE html>
 <html class="l-ui-html" lang="<%= I18n.locale %>">
   <head>
-    <% if @page_title.present? %>
-      <title>
-        <%= @page_title %>
-      </title>
-    <% end %>
-
-    <% if @page_description.present? %>
-      <meta name="description" content="<%= @page_description %>">
-    <% end %>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= tag.link(rel: "icon", href: @l_ui_icon_light_url.presence || asset_path('layered_ui/icon_light.svg'), media: "(prefers-color-scheme: light)") %>
-    <%= tag.link(rel: "icon", href: @l_ui_icon_dark_url.presence || asset_path('layered_ui/icon_dark.svg'), media: "(prefers-color-scheme: dark)") %>
-    <%= tag.link(rel: "apple-touch-icon", href: @l_ui_apple_touch_icon_url.presence || asset_path('layered_ui/apple_touch_icon.png')) %>
-
     <%# Apply dark class before paint to prevent white flash on reload %>
     <script>try{var s=localStorage.getItem("theme");(s==="dark"||(!s&&matchMedia("(prefers-color-scheme:dark)").matches))&&document.documentElement.classList.add("dark")}catch(e){}</script>
-    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
-    <%= yield(:l_ui_head) %>
-    <%= javascript_importmap_tags %>
+    <%= render "layouts/layered_ui/head" %>
   </head>
 
   <body class="<%= l_ui_body_classes %>" data-controller="l-ui--navigation" data-action="click@window->l-ui--navigation#close keydown.esc@window->l-ui--navigation#close">

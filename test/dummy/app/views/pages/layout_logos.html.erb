@@ -6,11 +6,17 @@
   ]
 ) %>
 
-<p class="mt-4">The header displays a logo on wider screens and an icon on mobile. Both have light and dark variants that switch automatically with the theme.</p>
+<p class="mt-4">The header shows your app's name until you add a logo. With a logo, it shows the logo on wider screens and an icon on mobile. Both have light and dark variants that switch automatically with the theme.</p>
 
-<h2 class="mt-8 l-ui-heading--section">Static override</h2>
+<h2 class="mt-8 l-ui-heading--section">App name</h2>
 
-<p class="mt-4">Replace the default images by placing files with the same names in <code>app/assets/images/layered_ui/</code> in your host app.</p>
+<p class="mt-4">The name comes from your Rails application module, so <code>JustWearables</code> becomes "Just Wearables". It's also the page title when <code>@page_title</code> isn't set. Change it in an initializer, and read it anywhere with <code>l_ui_app_name</code>:</p>
+
+<pre class="l-ui-surface mt-4"><code>Layered::Ui.app_name = "Just Wearables Ltd"</code></pre>
+
+<h2 class="mt-8 l-ui-heading--section">Add your logo</h2>
+
+<p class="mt-4">Place these files in <code>app/assets/images/layered_ui/</code> in your host app.</p>
 
 <div class="l-ui-table-container mt-4">
   <table class="l-ui-table">
@@ -36,7 +42,7 @@
 
 <p class="mt-4">
   For icon overrides, see the <%= link_to "icons", layout_icons_path %> page.<br />
-  <strong>Note:</strong> The logo in the header is substituted for the icon on small width screens to conserve space.
+  <strong>Note:</strong> The icon replaces the logo on small screens to save space, so add both.
 </p>
 
 <h2 class="mt-8 l-ui-heading--section">Dynamic override</h2>

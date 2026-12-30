@@ -24,7 +24,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-basic-heading">Basic table</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -54,7 +54,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-render-heading">Custom cell rendering</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -87,7 +87,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-partial-heading">Complex cell rendering with partials</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -124,7 +124,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-actions-heading">Actions column</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -149,7 +149,7 @@
     actions: ->(r) {
       l_ui_popover(align: :end) do |p|
         p.trigger(class: "l-ui-button l-ui-button--outline l-ui-button--icon l-ui-button--small", "aria-label" => "Actions for #{r.name}") do
-          image_tag "layered_ui/icon_more.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true }
+          l_ui_icon "more"
         end
         tag.div(class: "l-ui-popover__menu") do
           safe_join([
@@ -168,7 +168,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-popover-actions-heading">Popover menu actions</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -180,8 +180,7 @@
       l_ui_popover(align: :end) do |p|
         p.trigger(class: "l-ui-button l-ui-button--outline l-ui-button--icon l-ui-button--small",
                   "aria-label" =&gt; "Actions for #{r.name}") do
-          image_tag "layered_ui/icon_more.svg", alt: "",
-            class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true }
+          l_ui_icon "more"
         end
         tag.div(class: "l-ui-popover__menu") do
           safe_join([
@@ -212,7 +211,7 @@
       actions: ->(r) {
         l_ui_popover(align: :end) do |p|
           p.trigger(class: "l-ui-button l-ui-button--outline l-ui-button--icon l-ui-button--small", "aria-label" => "Actions for #{r.name}") do
-            image_tag "layered_ui/icon_more.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true }
+            l_ui_icon "more"
           end
           tag.div(class: "l-ui-popover__menu") do
             safe_join([
@@ -233,7 +232,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-floating-actions-heading">Floating actions column</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -272,7 +271,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-hash-heading">Hash data</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -308,7 +307,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-empty-heading">Empty state</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -337,7 +336,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-table-row-id-heading">Turbo-targetable rows</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">

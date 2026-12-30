@@ -41,6 +41,13 @@
 /*
  * Color tokens (full oklch() values, e.g. "oklch(0.7 0.15 240)")
  *
+ * Neutral tint: --l-ui-hue and --l-ui-chroma tint every neutral below, and the
+ *          default accent, so primary buttons, icons and active items carry the
+ *          same hue. The accent takes more of it than the neutrals, or it would
+ *          still look black (or white, in dark mode). Chroma 0 is pure grey. Set them in :root,
+ *          and again in .dark to give dark mode its own hue. The page background
+ *          moves slightly off pure white / black as chroma rises so it can carry
+ *          the tint.
  * Tier 1 - Accent: --accent, --accent-foreground
  * Tier 2 - Full palette: background, foreground, border, surface, etc.
  *          Also includes --button-primary-bg and --button-primary-text which
@@ -54,18 +61,21 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* Neutral tint - hue (0-360) and chroma (0 = grey; keep at or below 0.06) of the neutrals */
+    --l-ui-hue: 0;
+    --l-ui-chroma: 0;
     /* Tier 1 - Accent */
-    --accent: oklch(0.2044 0 0);
+    --accent: oklch(calc(0.2044 + var(--l-ui-chroma) * 4) calc(var(--l-ui-chroma) * 2.5) var(--l-ui-hue));
     --accent-foreground: oklch(1 0 0);
     /* Tier 2 - Full palette */
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.2484 0 0);
-    --foreground-muted: oklch(0.4089 0 0);
-    --border: oklch(0.9312 0 0);
-    --border-control: oklch(0.6409 0 0);
-    --ring: oklch(0.2484 0 0);
-    --surface: oklch(0.9696 0 0);
-    --surface-highlighted: oklch(0.9312 0 0);
+    --background: oklch(calc(1 - var(--l-ui-chroma) * 0.5) calc(var(--l-ui-chroma) * 0.25) var(--l-ui-hue));
+    --foreground: oklch(0.2484 var(--l-ui-chroma) var(--l-ui-hue));
+    --foreground-muted: oklch(0.4089 var(--l-ui-chroma) var(--l-ui-hue));
+    --border: oklch(0.9312 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
+    --border-control: oklch(calc(0.6409 - var(--l-ui-chroma) * 0.2) var(--l-ui-chroma) var(--l-ui-hue));
+    --ring: var(--foreground);
+    --surface: oklch(0.9696 calc(var(--l-ui-chroma) * 0.5) var(--l-ui-hue));
+    --surface-highlighted: oklch(0.9312 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
     --button-primary-bg: var(--accent);
     --button-primary-text: var(--accent-foreground);
     --button-primary-icon: var(--button-primary-text);
@@ -77,7 +87,7 @@
     --danger-text: oklch(0.443 0.1634 27.14);
     --success-bg: oklch(0.8395 0.1698 152.91);
     --success-text: oklch(0.3088 0.0763 150.76);
-    --switch-track-checked: oklch(0.6334 0.1664 149.75);
+    --switch-track-checked: oklch(calc(0.6334 - var(--l-ui-chroma) * 0.4) 0.1664 149.75);
     --warning-bg: oklch(0.8908 0.1551 94.86);
     --warning-text: oklch(0.3625 0.0732 93.12);
     --error-bg: oklch(0.748 0.1306 20.64);
@@ -115,17 +125,17 @@
   .dark {
     color-scheme: dark;
     /* Tier 1 - Accent */
-    --accent: oklch(1 0 0);
-    --accent-foreground: oklch(0.2044 0 0);
+    --accent: oklch(calc(1 - var(--l-ui-chroma) * 3) calc(var(--l-ui-chroma) * 2) var(--l-ui-hue));
+    --accent-foreground: oklch(0.2044 var(--l-ui-chroma) var(--l-ui-hue));
     /* Tier 2 - Full palette */
-    --background: oklch(0 0 0);
-    --foreground: oklch(0.9157 0 0);
-    --foreground-muted: oklch(0.7733 0 0);
-    --border: oklch(0.2801 0 0);
-    --border-control: oklch(0.5103 0 0);
-    --ring: oklch(0.9157 0 0);
-    --surface: oklch(0.193 0 0);
-    --surface-highlighted: oklch(0.2801 0 0);
+    --background: oklch(calc(var(--l-ui-chroma) * 3) calc(var(--l-ui-chroma) * 0.5) var(--l-ui-hue));
+    --foreground: oklch(0.9157 calc(var(--l-ui-chroma) * 0.5) var(--l-ui-hue));
+    --foreground-muted: oklch(0.7733 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
+    --border: oklch(0.2801 var(--l-ui-chroma) var(--l-ui-hue));
+    --border-control: oklch(0.5103 var(--l-ui-chroma) var(--l-ui-hue));
+    --ring: var(--foreground);
+    --surface: oklch(0.193 calc(var(--l-ui-chroma) * 0.75) var(--l-ui-hue));
+    --surface-highlighted: oklch(0.2801 var(--l-ui-chroma) var(--l-ui-hue));
     --button-primary-bg: var(--accent);
     --button-primary-text: var(--accent-foreground);
     --button-primary-icon: var(--button-primary-text);
@@ -879,7 +889,7 @@
 }
 
 .l-ui-header__navigation {
-  @apply flex items-center
+  @apply flex shrink-0 items-center
          gap-4;
 }
 
@@ -894,6 +904,23 @@
   @apply text-foreground-muted
          rounded-sm
          focus-ring;
+}
+
+.l-ui-header__brand {
+  @apply min-w-0;
+}
+
+.l-ui-header__name {
+  @apply truncate
+         text-base font-semibold text-foreground;
+}
+
+.l-ui-header__name--light {
+  @apply block dark:hidden;
+}
+
+.l-ui-header__name--dark {
+  @apply hidden dark:block;
 }
 
 .l-ui-header__icon {
@@ -961,25 +988,66 @@
 
 /* Icon */
 
+/* An <img> icon keeps its own colours, bar being inverted in dark mode. Prefer --mask (the
+   l_ui_icon helper), which follows the theme. */
 .l-ui-icon {
   @apply dark:invert;
 }
 
-/* Painted from the --button-primary-icon token via a mask, so any accent
-   foreground works in both themes (not just black/white as `invert` allowed).
-   The icon shape comes from --l-ui-icon-src, set inline at the call site. */
-.l-ui-button--primary .l-ui-icon {
-  @apply inline-block shrink-0;
-  background-color: var(--button-primary-icon);
-  -webkit-mask: var(--l-ui-icon-src) no-repeat center / contain;
-          mask: var(--l-ui-icon-src) no-repeat center / contain;
+/* Painted from a token via a mask, so it follows the neutral tint and any override in both themes.
+   The shape comes from --l-ui-icon-src, set inline by l_ui_icon. A primary button paints every
+   icon inside it this way, in --button-primary-icon. */
+@layer base {
+  /* In the base layer so a display utility or a component's own rule can hide it. */
+  .l-ui-icon--mask,
+  .l-ui-button--primary .l-ui-icon {
+    @apply inline-block;
+  }
 }
 
-/* Higher specificity than `.dark .l-ui-icon` so the base dark-mode invert
-   does not flip the token colour above. */
-.dark .l-ui-button--primary .l-ui-icon {
+.l-ui-icon--mask,
+.l-ui-button--primary .l-ui-icon {
+  @apply shrink-0;
+  background-color: var(--l-ui-icon-color, var(--foreground));
+  -webkit-mask: var(--l-ui-icon-src) no-repeat center / contain;
+          mask: var(--l-ui-icon-src) no-repeat center / contain;
   filter: none;
 }
+
+/* Hides an icon with no shape, which would otherwise be a solid square. */
+.l-ui-icon--mask,
+.l-ui-button--primary .l-ui-icon--mask {
+  -webkit-mask-image: var(--l-ui-icon-src, linear-gradient(transparent, transparent));
+          mask-image: var(--l-ui-icon-src, linear-gradient(transparent, transparent));
+}
+
+/* High contrast modes repaint backgrounds with the page's own, which would hide a masked icon. */
+@media (forced-colors: active) {
+  .l-ui-icon--mask,
+  .l-ui-button--primary .l-ui-icon {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+}
+
+/* The gem's own icons, for apps whose Content Security Policy blocks inline styles. */
+.l-ui-icon--mask[data-icon="chevron_down"] { --l-ui-icon-src: url('layered_ui/icon_chevron_down.svg'); }
+.l-ui-icon--mask[data-icon="chevron_right"] { --l-ui-icon-src: url('layered_ui/icon_chevron_right.svg'); }
+.l-ui-icon--mask[data-icon="close"] { --l-ui-icon-src: url('layered_ui/icon_close.svg'); }
+.l-ui-icon--mask[data-icon="close_circle"] { --l-ui-icon-src: url('layered_ui/icon_close_circle.svg'); }
+.l-ui-icon--mask[data-icon="discord"] { --l-ui-icon-src: url('layered_ui/icon_discord.svg'); }
+.l-ui-icon--mask[data-icon="github"] { --l-ui-icon-src: url('layered_ui/icon_github.svg'); }
+.l-ui-icon--mask[data-icon="globe"] { --l-ui-icon-src: url('layered_ui/icon_globe.svg'); }
+.l-ui-icon--mask[data-icon="hamburger"] { --l-ui-icon-src: url('layered_ui/icon_hamburger.svg'); }
+.l-ui-icon--mask[data-icon="home"] { --l-ui-icon-src: url('layered_ui/icon_home.svg'); }
+.l-ui-icon--mask[data-icon="linkedin"] { --l-ui-icon-src: url('layered_ui/icon_linkedin.svg'); }
+.l-ui-icon--mask[data-icon="mail"] { --l-ui-icon-src: url('layered_ui/icon_mail.svg'); }
+.l-ui-icon--mask[data-icon="moon"] { --l-ui-icon-src: url('layered_ui/icon_moon.svg'); }
+.l-ui-icon--mask[data-icon="more"] { --l-ui-icon-src: url('layered_ui/icon_more.svg'); }
+.l-ui-icon--mask[data-icon="panel_close"] { --l-ui-icon-src: url('layered_ui/icon_panel_close.svg'); }
+.l-ui-icon--mask[data-icon="sun"] { --l-ui-icon-src: url('layered_ui/icon_sun.svg'); }
+.l-ui-icon--mask[data-icon="x"] { --l-ui-icon-src: url('layered_ui/icon_x.svg'); }
+.l-ui-icon--mask[data-icon="youtube"] { --l-ui-icon-src: url('layered_ui/icon_youtube.svg'); }
 
 .l-ui-icon--xs {
   @apply w-4 h-4;
@@ -1067,8 +1135,11 @@
 
 .l-ui-navigation__item-icon {
   @apply shrink-0
-         w-4 h-4
-         dark:invert;
+         w-4 h-4;
+
+  &:not(.l-ui-icon--mask) {
+    @apply dark:invert;
+  }
 }
 
 .l-ui-navigation__item-icon-slot {
@@ -1279,6 +1350,7 @@
 }
 
 .l-ui-button--primary {
+  --l-ui-icon-color: var(--button-primary-icon);
   @apply text-button-primary-text
          bg-button-primary-bg;
 }
@@ -1289,6 +1361,7 @@
 }
 
 .l-ui-button--danger {
+  --l-ui-icon-color: var(--danger-foreground);
   @apply text-danger-foreground
          bg-button-danger-bg;
 }

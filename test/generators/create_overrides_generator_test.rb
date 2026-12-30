@@ -10,6 +10,8 @@ class CreateOverridesGeneratorTest < Rails::Generators::TestCase
   test "creates overrides file" do
     run_generator
     assert_file "app/assets/tailwind/layered_ui_overrides.css" do |content|
+      assert_match "--l-ui-hue", content
+      assert_match "--l-ui-chroma", content
       assert_match "--accent", content
       assert_match "Tier 1", content
       assert_match "Tier 2", content

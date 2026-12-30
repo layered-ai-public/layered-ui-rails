@@ -1,6 +1,8 @@
 module Layered
   module Ui
     module ModalHelper
+      include IconHelper
+
       # Renders a modal as a <dialog> wired up to the +l-ui--modal+ Stimulus
       # controller. The block's content is the modal body; call +m.trigger+ to
       # render a colocated trigger button.
@@ -95,7 +97,7 @@ module Layered
               safe_join([
                 content_tag(builder.heading_level, builder.title, id: heading_id),
                 tag.button(
-                  image_tag("layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true }),
+                  l_ui_icon("close"),
                   class: "l-ui-button l-ui-button--icon",
                   type: "button",
                   data: { action: "l-ui--modal#close" },

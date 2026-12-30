@@ -6,8 +6,8 @@
   ]
 ) %>
 
-<p class="mt-4">layered-ui-rails supports a two-tier color customisation system.</p>
-<p class="mt-4">Set a single accent color for quick branding, or override any of the individual color tokens for full control.</p>
+<p class="mt-4">layered-ui-rails supports a layered color customisation system.</p>
+<p class="mt-4">Tint everything with a hue, set a single accent color for quick branding, or override any of the individual color tokens for full control.</p>
 
 <h2 class="mt-8 l-ui-heading--section">Getting started</h2>
 
@@ -16,6 +16,48 @@
 <pre class="l-ui-surface mt-4"><code>bin/rails generate layered:ui:install</code></pre>
 
 <p class="mt-4">This creates <code>app/assets/tailwind/layered_ui_overrides.css</code> with all variables commented out. The file is not overwritten on subsequent runs, so your changes are preserved.</p>
+
+<h2 class="mt-8 l-ui-heading--section">Neutral tint</h2>
+
+<p class="mt-4">By default everything is pure grey, black or white. Set <code>--l-ui-hue</code> (0-360) and <code>--l-ui-chroma</code> to tint the backgrounds, surfaces, borders, text, icons and primary buttons all at once. Set them in <code>:root</code>, and again in <code>.dark</code> to give dark mode its own hue.</p>
+<p class="mt-4">Primary buttons take the strongest tint: a deep colour in light mode and a pale one in dark mode. Icons take it too when drawn with <code>l_ui_icon</code>. The page background moves slightly off pure white or black so it can carry the tint. Keep chroma at or below <code>0.06</code> to stay within WCAG 2.2 AA contrast at every hue. Tokens you override individually, <code>--accent</code> included, are not tinted.</p>
+
+<h3 class="mt-6">Try it</h3>
+
+<p class="mt-4">Drag the sliders to tint this site. The tint stays as you browse the other pages, until you reload. Use the theme toggle to see the other mode.</p>
+
+<div class="l-ui-surface mt-4" data-controller="tint-playground">
+  <div class="l-ui-grid">
+    <fieldset>
+      <legend class="l-ui-label">Light mode</legend>
+      <div class="l-ui-form__group">
+        <label class="l-ui-label" for="tint_light_hue">Hue <output data-tint-playground-target="output" data-name="lightHue" for="tint_light_hue"></output></label>
+        <input class="w-full" type="range" id="tint_light_hue" name="lightHue" min="0" max="360" step="1" value="0" data-tint-playground-target="input" data-action="input->tint-playground#update">
+      </div>
+      <div class="l-ui-form__group">
+        <label class="l-ui-label" for="tint_light_chroma">Chroma <output data-tint-playground-target="output" data-name="lightChroma" for="tint_light_chroma"></output></label>
+        <input class="w-full" type="range" id="tint_light_chroma" name="lightChroma" min="0" max="0.06" step="0.005" value="0" data-tint-playground-target="input" data-action="input->tint-playground#update">
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="l-ui-label">Dark mode</legend>
+      <div class="l-ui-form__group">
+        <label class="l-ui-label" for="tint_dark_hue">Hue <output data-tint-playground-target="output" data-name="darkHue" for="tint_dark_hue"></output></label>
+        <input class="w-full" type="range" id="tint_dark_hue" name="darkHue" min="0" max="360" step="1" value="0" data-tint-playground-target="input" data-action="input->tint-playground#update">
+      </div>
+      <div class="l-ui-form__group">
+        <label class="l-ui-label" for="tint_dark_chroma">Chroma <output data-tint-playground-target="output" data-name="darkChroma" for="tint_dark_chroma"></output></label>
+        <input class="w-full" type="range" id="tint_dark_chroma" name="darkChroma" min="0" max="0.06" step="0.005" value="0" data-tint-playground-target="input" data-action="input->tint-playground#update">
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="l-ui-form__actions">
+    <button type="button" class="l-ui-button l-ui-button--outline" data-action="tint-playground#reset">Reset</button>
+  </div>
+
+  <pre class="mt-4"><code data-tint-playground-target="code"></code></pre>
+</div>
 
 <h2 class="mt-8 l-ui-heading--section">Tier 1 - Accent color</h2>
 
@@ -85,6 +127,14 @@
       </tr>
     </thead>
     <tbody class="l-ui-table__body">
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>--l-ui-hue</code></th>
+        <td class="l-ui-table__cell">Hue of the tint, 0-360 (defaults to <code>0</code>; has no effect while chroma is 0)</td>
+      </tr>
+      <tr>
+        <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>--l-ui-chroma</code></th>
+        <td class="l-ui-table__cell">Tint strength (defaults to <code>0</code>, pure grey; keep at or below <code>0.06</code>)</td>
+      </tr>
       <tr>
         <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>--accent</code></th>
         <td class="l-ui-table__cell">Brand / accent color</td>
