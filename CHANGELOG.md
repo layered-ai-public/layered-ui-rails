@@ -544,7 +544,7 @@ Re-run `bin/rails generate layered:ui:install` (it adds the new import without d
 
 ### Added
 
-- Collapsible surface variants (`.l-ui-surface--collapsible`, `.l-ui-surface--collapsible-active`) using native `<details>`/`<summary>` for WCAG 2.2 AA accessible disclosure
+- Collapsible surface variants (`.l-ui-surface--collapsible`, `.l-ui-surface--collapsible-active`) using native `<details>`/`<summary>` for accessible disclosure
 - `.l-ui-surface--sm` compact surface variant with smaller padding and summary text
 - `h4` base style (Manrope bold, `text-sm`)
 
@@ -633,7 +633,7 @@ Re-run `bin/rails generate layered:ui:install` (it adds the new import without d
 
 - Improved message styles and spacing
 - Better table header and secondary nav styling
-- Improved WCAG 2.2 AA compliance across components
+- Improved accessibility across components
 - Switch track unchecked state uses neutral colour instead of danger
 - Extracted shared JavaScript into utility modules (announce, layout, storage)
 - Extracted inline SVG icons (close, moon, sun, hamburger, chevron right) into engine assets
@@ -678,4 +678,4 @@ Initial release.
 - Component styles for buttons, forms, switches, surfaces, tables, tabs, notices, badges, conversations, and pagination
 - Install generator (`layered:ui:install`) to copy CSS and JS imports into the host app
 - Optional Devise and Pagy integrations
-- WCAG 2.2 Level AA accessibility
+- Accessibility work towards WCAG 2.2 AA

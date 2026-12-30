@@ -1,9 +1,11 @@
-# Accessibility audit - codex-5_5
+# Accessibility review - codex-5_5
+
+An AI review of the code against WCAG 2.2 AA, to help prepare for a manual audit.
 
 Date: 2026-05-09
 Standard: WCAG 2.2 AA
 Project: layered-ui-rails
-Auditor: Codex 5.5
+Reviewer: Codex 5.5
 
 ## First-principles framing
 
@@ -26,28 +28,27 @@ This assessment uses the POUR model as the organising frame:
 - `app/helpers/layered/ui/*.rb`
 - Representative dummy app pages in `test/dummy/app/views/pages`
 
-Out of scope: host application templates, host-supplied token overrides, third-party SVG internals, and browser or screen-reader runtime verification. This is a static audit of the current repository state.
+Out of scope: host application templates, host-supplied token overrides, third-party SVG internals, and browser or screen-reader runtime verification. This is a static review of the current repository state.
 
 ## Method
 
 - Static review of ERB templates, helpers, Stimulus controllers, and Tailwind source.
 - WCAG 2.2 AA mapping for component semantics, focus order, keyboard operation, target size, labels, errors, contrast tokens, motion preferences, and status messages.
-- Regression check against the prior audit advisories for heading levels, error boundary contrast, markdown table display, and panel resize ARIA.
+- Regression check against the prior review advisories for heading levels, error boundary contrast, markdown table display, and panel resize ARIA.
 - Spot review of dummy app examples where component conformance depends on consumer markup, especially tabs, modals, tables, and forms.
 
 ## Grading
 
 Overall grade: **A (97/100)**
 
-Conformance status within assessed scope:
+Result within assessed scope:
 
-- **WCAG 2.2 AA: substantially conformant**
 - No material AA failures found in the engine surface.
 - One advisory remains around programmatic association of Devise password hints.
 
-The grade reflects strong core accessibility coverage, with a small reduction for the remaining advisory and for the limits of a static audit.
+The grade reflects strong core accessibility coverage, with a small reduction for the remaining advisory and for the limits of a static review.
 
-## Conformance summary
+## Review summary
 
 Passing surfaces:
 
@@ -66,7 +67,7 @@ Passing surfaces:
 - Motion: global `prefers-reduced-motion: reduce` neutralises animations and transitions, with an explicit stream animation override.
 - Target size: core controls are at least 44px tall where practical; smaller variants still clear the WCAG 2.2 AA 24px target minimum.
 
-## Fixed since the prior audit
+## Fixed since the prior review
 
 - Form error summaries now use `<h2>` rather than skipping from the page `<h1>` to `<h3>`.
 - Devise assistance links now use `<h2>`, resolving the previous heading hierarchy advisory.
@@ -126,7 +127,7 @@ Recommended remediation:
 | 2.4.3 | Focus Order | Pass | Focus order and restoration are coherent for overlays and controls. |
 | 2.4.4 | Link Purpose (In Context) | Pass | Navigation, breadcrumbs, Devise links, and docs links are understandable in context. |
 | 2.4.5 | Multiple Ways | N/A | Site-level navigation strategy is outside the engine scope. |
-| 2.4.6 | Headings and Labels | Pass | Heading hierarchy advisories from the prior audit are resolved; labels are descriptive. |
+| 2.4.6 | Headings and Labels | Pass | Heading hierarchy advisories from the prior review are resolved; labels are descriptive. |
 | 2.4.7 | Focus Visible | Pass | Shared focus ring is applied consistently. |
 | 2.4.11 | Focus Not Obscured (Minimum) | Pass | Fixed header is accounted for; overlays manage focus within visible surfaces. |
 | 2.5.1 | Pointer Gestures | Pass | No multipoint or path-only gestures required. |
@@ -154,7 +155,7 @@ Recommended remediation:
 - **Consumer-authored component markup**: tabs and modals are accessible in the dummy examples, but consumers can omit required roles or relationships if copying only CSS classes.
 - **Shortcut discoverability**: the floating panel remains keyboard-operable, but because the launcher is not tabbable, documentation must continue to mention Ctrl/Cmd+i.
 - **Third-party helper output**: Pagy and Ransack helper output should be rechecked if local templates or versions are changed.
-- **Static audit limits**: this pass did not run axe, Playwright, Lighthouse, or screen-reader smoke tests.
+- **Static review limits**: this pass did not run axe, Playwright, Lighthouse, or screen-reader smoke tests.
 
 ## Maintenance recommendations
 

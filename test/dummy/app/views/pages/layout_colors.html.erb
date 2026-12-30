@@ -20,7 +20,7 @@
 <h2 class="mt-8 l-ui-heading--section">Neutral tint</h2>
 
 <p class="mt-4">By default everything is pure grey, black or white. Set <code>--l-ui-hue</code> (0-360) and <code>--l-ui-chroma</code> to tint the backgrounds, surfaces, borders, text, icons and primary buttons all at once. Set them in <code>:root</code>, and again in <code>.dark</code> to give dark mode its own hue.</p>
-<p class="mt-4">Primary buttons take the strongest tint: a deep colour in light mode and a pale one in dark mode. Icons take it too when drawn with <code>l_ui_icon</code>. The page background moves slightly off pure white or black so it can carry the tint. Keep chroma at or below <code>0.06</code> to stay within WCAG 2.2 AA contrast at every hue. Tokens you override individually, <code>--accent</code> included, are not tinted.</p>
+<p class="mt-4">Primary buttons take the strongest tint: a deep colour in light mode and a pale one in dark mode. Icons take it too when drawn with <code>l_ui_icon</code>. The page background moves slightly off pure white or black so it can carry the tint. Keep chroma at or below <code>0.06</code> to help text stay readable, and check the contrast of the colours you choose. Tokens you override individually, <code>--accent</code> included, are not tinted.</p>
 
 <h3 class="mt-6">Try it</h3>
 
@@ -93,7 +93,7 @@
 <h2 class="mt-8 l-ui-heading--section">Tier 2 - Full color overrides</h2>
 
 <p class="mt-4">Override any individual design token for complete control. Uncomment only the variables you need in your overrides file. Values are full CSS colors - <code>oklch()</code> is recommended for perceptually uniform mixing and consistent contrast, but <code>#hex</code>, <code>rgb()</code>, and keywords also work.</p>
-<p class="mt-4">When setting custom colors, check that text, controls, and states still meet WCAG 2.2 AA. See the <%= link_to "WCAG 2.2 quick reference", "https://www.w3.org/WAI/WCAG22/quickref/", target: "_blank", rel: "noopener noreferrer" %> for guidance.</p>
+<p class="mt-4">When setting custom colors, check that text, controls, and states meet WCAG 2.2 AA. See the <%= link_to "WCAG 2.2 quick reference", "https://www.w3.org/WAI/WCAG22/quickref/", target: "_blank", rel: "noopener noreferrer" %> for guidance.</p>
 
 <pre class="l-ui-surface mt-4"><code>/* layered_ui_overrides.css */
 
