@@ -7,7 +7,7 @@
 ) %>
 
 <p class="mt-4">layered-ui-rails supports a layered color customisation system.</p>
-<p class="mt-4">Tint the neutrals with a hue, set a single accent color for quick branding, or override any of the individual color tokens for full control.</p>
+<p class="mt-4">Tint everything with a hue, set a single accent color for quick branding, or override any of the individual color tokens for full control.</p>
 
 <h2 class="mt-8 l-ui-heading--section">Getting started</h2>
 
@@ -19,8 +19,8 @@
 
 <h2 class="mt-8 l-ui-heading--section">Neutral tint</h2>
 
-<p class="mt-4">By default the neutrals (backgrounds, surfaces, borders and text) are pure grey. Set <code>--l-ui-hue</code> (0-360) and <code>--l-ui-chroma</code> to tint them all at once. Set them in <code>:root</code>, and again in <code>.dark</code> to give dark mode its own hue.</p>
-<p class="mt-4">Lightness is unchanged apart from the page background, which moves slightly off pure white or black so it can carry the tint. Keep chroma at or below <code>0.06</code> to stay within WCAG 2.2 AA contrast at every hue. Tokens you override individually in Tier 2 are not tinted.</p>
+<p class="mt-4">By default everything is pure grey, black or white. Set <code>--l-ui-hue</code> (0-360) and <code>--l-ui-chroma</code> to tint the backgrounds, surfaces, borders, text, icons and primary buttons all at once. Set them in <code>:root</code>, and again in <code>.dark</code> to give dark mode its own hue.</p>
+<p class="mt-4">Primary buttons take the strongest tint: a deep colour in light mode and a pale one in dark mode. Icons take it too when drawn with <code>l_ui_icon</code>. The page background moves slightly off pure white or black so it can carry the tint. Keep chroma at or below <code>0.06</code> to stay within WCAG 2.2 AA contrast at every hue. Tokens you override individually, <code>--accent</code> included, are not tinted.</p>
 
 <h3 class="mt-6">Try it</h3>
 
@@ -129,11 +129,11 @@
     <tbody class="l-ui-table__body">
       <tr>
         <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>--l-ui-hue</code></th>
-        <td class="l-ui-table__cell">Hue of the neutrals, 0-360 (defaults to <code>0</code>; has no effect while chroma is 0)</td>
+        <td class="l-ui-table__cell">Hue of the tint, 0-360 (defaults to <code>0</code>; has no effect while chroma is 0)</td>
       </tr>
       <tr>
         <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>--l-ui-chroma</code></th>
-        <td class="l-ui-table__cell">Tint strength of the neutrals (defaults to <code>0</code>, pure grey; keep at or below <code>0.06</code>)</td>
+        <td class="l-ui-table__cell">Tint strength (defaults to <code>0</code>, pure grey; keep at or below <code>0.06</code>)</td>
       </tr>
       <tr>
         <th class="l-ui-table__cell l-ui-table__cell--primary" scope="row"><code>--accent</code></th>

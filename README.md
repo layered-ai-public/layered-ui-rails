@@ -123,7 +123,7 @@ Then update your application layout to render the engine layout. Place any `cont
 
 All colors are CSS custom properties on `:root`, customised in layers:
 
-- **Neutral tint:** Set `--l-ui-hue` (0-360) and `--l-ui-chroma` (0 = pure grey, keep at or below 0.06) to tint every neutral at once. Set them again in `.dark` to give dark mode its own hue.
+- **Neutral tint:** Set `--l-ui-hue` (0-360) and `--l-ui-chroma` (0 = pure grey, keep at or below 0.06) to tint every neutral, icon and primary button at once. Set them again in `.dark` to give dark mode its own hue.
 - **Tier 1 - Accent:** Set `--accent` and `--accent-foreground` for quick branding.
 - **Tier 2 - Full palette:** Override any individual token. Includes `--button-primary-bg` and `--button-primary-text` which default to the accent pair but can be overridden independently (e.g. a pink accent that needs white button text in dark mode).
 
@@ -159,9 +159,16 @@ For *dynamic* theming whose values are only known per request (e.g. per-tenant b
 
 See the [Colors documentation](https://layered-ui-rails.layered.ai/layout_colors) for the full list of tokens.
 
-## Customising logos and icons
+## App name, logo and icons
 
-Replace the defaults by placing files with the same names in `app/assets/images/layered_ui/` in your host app:
+The header shows your app's name until you add a logo. The name comes from your Rails application module (`JustWearables` becomes "Just Wearables"), and is also the page title when `@page_title` isn't set. To change it:
+
+```ruby
+# config/initializers/layered_ui.rb
+Layered::Ui.app_name = "Just Wearables Ltd"
+```
+
+To use a logo and your own icons, add these files to `app/assets/images/layered_ui/` in your host app. On phones the header swaps the logo for the icon, so add both. Until you add icons, the favicon is a plain dot.
 
 | File | Used for |
 |---|---|
@@ -170,6 +177,14 @@ Replace the defaults by placing files with the same names in `app/assets/images/
 | `icon_light.svg` | Favicon and header icon (light theme) |
 | `icon_dark.svg` | Favicon and header icon (dark theme) |
 | `apple_touch_icon.png` | Apple touch icon |
+
+For pages with a layout of your own, such as a marketing site, render the same `<head>` contents (title, description, icons, stylesheet, importmap and `:l_ui_head`) with:
+
+```erb
+<head>
+  <%= render "layouts/layered_ui/head" %>
+</head>
+```
 
 layered-ui-rails uses two patterns for per-request overrides:
 

@@ -6,7 +6,15 @@ All notable changes to this project will be documented in this file. This projec
 
 ### Added
 
+- Neutral tint: set `--l-ui-hue` and `--l-ui-chroma` to tint backgrounds, surfaces, borders, text, icons and primary buttons with one hue, separately for light and dark mode. The default chroma is 0, which leaves the greys as they were.
+- `l_ui_icon` helper: draws an icon in the theme's foreground colour, so it follows the tint. The gem's own icons, and local SVGs passed to navigation items, now use it.
+- `layouts/layered_ui/head` partial: the engine layout's `<head>` contents, for pages with a layout of their own.
+- `Layered::Ui.app_name` and `l_ui_app_name`: the app's name, taken from the Rails application module by default. It's also the page title when `@page_title` isn't set.
 - Progress bars (`l-ui-progress`): finite, filling to a value, or infinite, looping to show work is under way. The `l_ui_progress` helper takes a required `label:` (the bar's accessible name), an optional `value:` and `max:` (omit `value` for an infinite bar), `show_label:` to show the label and percentage above the bar, and `size:` (`:small` or `:large`). The infinite bar (`l-ui-progress--indeterminate`) becomes a static striped bar under reduced motion.
+
+### Changed
+
+- **Breaking:** the header shows the app's name until the app adds a logo, and the default icons are a plain dot. The layered.ai logo and icons no longer ship with the gem. See [UPGRADING.md](UPGRADING.md).
 
 ## [0.30.0] - 2026-12-03
 

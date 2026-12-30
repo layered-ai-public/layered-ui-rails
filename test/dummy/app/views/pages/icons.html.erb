@@ -5,38 +5,38 @@
   ]
 ) %>
 
-<p class="mt-4">Icon size utilities for consistent scaling across your application.</p>
+<p class="mt-4">The <code>l_ui_icon</code> helper draws an icon in the theme's foreground colour, so it follows the <%= link_to "neutral tint", layout_colors_path %> and any token you override, in both light and dark mode. It uses the asset for its shape only. For a picture that should keep its own colours, use <code>image_tag</code>.</p>
 
 <h2 class="mt-8 l-ui-heading--section">Icon sizes</h2>
 
 <div class="l-ui-spread mt-4">
   <div>
     <div class="flex h-8 items-center justify-center">
-      <%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--xs", aria: { hidden: true } %>
+      <%= l_ui_icon "home", size: :xs %>
     </div>
     <p class="mt-2">xs (16px)</p>
   </div>
   <div>
     <div class="flex h-8 items-center justify-center">
-      <%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+      <%= l_ui_icon "home" %>
     </div>
     <p class="mt-2">sm (20px)</p>
   </div>
   <div>
     <div class="flex h-8 items-center justify-center">
-      <%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--md", aria: { hidden: true } %>
+      <%= l_ui_icon "home", size: :md %>
     </div>
     <p class="mt-2">md (24px)</p>
   </div>
   <div>
     <div class="flex h-8 items-center justify-center">
-      <%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--lg", aria: { hidden: true } %>
+      <%= l_ui_icon "home", size: :lg %>
     </div>
     <p class="mt-2">lg (28px)</p>
   </div>
   <div>
     <div class="flex h-8 items-center justify-center">
-      <%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--xl", aria: { hidden: true } %>
+      <%= l_ui_icon "home", size: :xl %>
     </div>
     <p class="mt-2">xl (32px)</p>
   </div>
@@ -48,15 +48,15 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-icons-sizes-heading">Icon sizes</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
-      <pre class="l-ui-surface"><code>&lt;%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--xs", aria: { hidden: true } %&gt;
-&lt;%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %&gt;
-&lt;%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--md", aria: { hidden: true } %&gt;
-&lt;%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--lg", aria: { hidden: true } %&gt;
-&lt;%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--xl", aria: { hidden: true } %&gt;</code></pre>
+      <pre class="l-ui-surface"><code>&lt;%= l_ui_icon "home", size: :xs %&gt;
+&lt;%= l_ui_icon "home" %&gt;
+&lt;%= l_ui_icon "home", size: :md %&gt;
+&lt;%= l_ui_icon "home", size: :lg %&gt;
+&lt;%= l_ui_icon "home", size: :xl %&gt;</code></pre>
     </div>
   </dialog>
 </div>
@@ -69,7 +69,7 @@
   <% %w[home globe mail close_circle github discord linkedin x youtube].each do |name| %>
     <div>
       <div class="flex h-8 items-center justify-center">
-        <%= image_tag "layered_ui/icon_#{name}.svg", alt: "", class: "l-ui-icon l-ui-icon--md", aria: { hidden: true } %>
+        <%= l_ui_icon name, size: :md %>
       </div>
       <p class="mt-2"><code><%= name %></code></p>
     </div>
@@ -82,7 +82,7 @@
     <div class="l-ui-modal__header">
       <h3 id="modal-icons-available-heading">Available icons</h3>
       <button class="l-ui-button l-ui-button--icon" data-action="l-ui--modal#close" aria-label="Close">
-        <%= image_tag "layered_ui/icon_close.svg", alt: "", class: "l-ui-icon l-ui-icon--sm", aria: { hidden: true } %>
+        <%= l_ui_icon "close" %>
       </button>
     </div>
     <div class="l-ui-modal__body">
@@ -90,7 +90,7 @@
 &lt;%= l_ui_navigation_item("Contact", contact_path, icon: "mail") %&gt;
 
 &lt;%# Or reference the asset directly %&gt;
-&lt;%= image_tag "layered_ui/icon_globe.svg", alt: "", class: "l-ui-icon l-ui-icon--md", aria: { hidden: true } %&gt;</code></pre>
+&lt;%= l_ui_icon "globe", size: :md %&gt;</code></pre>
     </div>
   </dialog>
 </div>

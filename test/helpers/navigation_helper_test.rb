@@ -30,6 +30,18 @@ class NavigationHelperTest < ActionView::TestCase
     assert_includes result, "icon_home.svg"
   end
 
+  test "paints a local svg with the theme, and leaves other images as they are" do
+    svg = l_ui_navigation_item("Home", "/", active: false, icon_path: "icon_puzzle.svg")
+    remote = l_ui_navigation_item("Home", "/", active: false, icon_path: "https://example.com/icon.svg")
+
+    assert_includes svg, "l-ui-icon--mask l-ui-navigation__item-icon"
+    assert_includes remote, '<img alt="" class="l-ui-navigation__item-icon"'
+  end
+
+  test "a named icon keeps its name, which the stylesheet finds it by" do
+    assert_includes l_ui_navigation_item("Home", "/", active: false, icon: "home"), 'data-icon="home"'
+  end
+
   test "renders icon when icon_path provided" do
     result = l_ui_navigation_item("Home", "/", active: false, icon_path: "custom/my_icon.svg")
     assert_includes result, "l-ui-navigation__item-icon"

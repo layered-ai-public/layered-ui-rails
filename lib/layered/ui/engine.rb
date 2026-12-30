@@ -36,6 +36,7 @@ module Layered
           helper Layered::Ui::TitleBarHelper
           helper Layered::Ui::FormHelper
           helper Layered::Ui::HeaderHelper
+          helper Layered::Ui::IconHelper
           helper Layered::Ui::ModalHelper
           helper Layered::Ui::PopoverHelper
           helper Layered::Ui::ProgressHelper

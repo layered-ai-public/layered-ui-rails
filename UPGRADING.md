@@ -1,5 +1,43 @@
 # Upgrading
 
+## 0.31.0
+
+### The layered.ai logo and icons are no longer the defaults
+
+The header now shows your app's name, taken from your Rails application module, until you add a logo. The favicon and touch icon are a plain dot. `layered_ui/logo_light.svg` and `layered_ui/logo_dark.svg` no longer ship with the gem, so an `image_tag` that points at them raises `Propshaft::MissingAssetError`.
+
+- If your app already has its own files in `app/assets/images/layered_ui/`, nothing changes.
+- If your app has logo files there but no icons, add `icon_light.svg` and `icon_dark.svg` too, as phones show the icon in place of the logo.
+- If your app is a layered.ai one, copy the five files from this repository's `test/dummy/app/assets/images/layered_ui/` (`logo_light.svg`, `logo_dark.svg`, `icon_light.svg`, `icon_dark.svg`, `apple_touch_icon.png`) into its own `app/assets/images/layered_ui/`.
+
+### Icons that follow the neutral tint
+
+If you set `--l-ui-chroma`, an `image_tag` with the `l-ui-icon` class stays black or white. Use `l_ui_icon` to have it follow the tint:
+
+```erb
+<%# Before %>
+<%= image_tag "layered_ui/icon_home.svg", alt: "", class: "l-ui-icon l-ui-icon--sm" %>
+
+<%# After %>
+<%= l_ui_icon "home" %>
+```
+
+### SVG icons in the navigation are drawn in one colour
+
+A local SVG passed to `l_ui_navigation_item` or `l_ui_navigation_section` through `icon:` or `icon_path:` now takes the theme's foreground colour, and only its shape is used. For one that should keep its own colours, pass the image yourself:
+
+```erb
+<%= l_ui_navigation_item "Acme", acme_path, icon_html: image_tag("acme.svg", alt: "", class: "l-ui-navigation__item-icon") %>
+```
+
+The shape is set in an inline style. If your Content Security Policy blocks those, icons you've added yourself won't show until you allow `style-src-attr 'unsafe-inline'`. The gem's own icons aren't affected.
+
+If your assets are served from another host, such as a CDN, it must send an `Access-Control-Allow-Origin` header, as it already must for the gem's fonts. Browsers need it to use an image as a shape, so without it `l_ui_icon` icons don't show.
+
+### Every page has a `<title>`
+
+The layout now uses the app's name when `@page_title` isn't set. If you set a title by adding a `<title>` tag to `:l_ui_head`, set `@page_title` instead, as browsers use the first title they find.
+
 ## 0.30.0
 
 ### Surfaces are bordered rather than filled by default

@@ -1,42 +1,42 @@
 <div class="hidden lg:flex flex-wrap gap-4 mt-4">
   <%= link_to "https://www.layered.ai/", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline l-ui-button--small" do %>
     <div class="flex items-center gap-2">
-      <%= image_tag "layered_ui/icon_globe.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+      <%= l_ui_icon "globe", size: :xs %>
       <span>Website</span>
     </div>
   <% end %>
 
   <%= link_to "https://github.com/layered-ai-public/layered-ui-rails", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline l-ui-button--small" do %>
     <div class="flex items-center gap-2">
-      <%= image_tag "layered_ui/icon_github.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+      <%= l_ui_icon "github", size: :xs %>
       <span>GitHub</span>
     </div>
   <% end %>
 
   <%= link_to "https://www.youtube.com/@UseLayeredAi", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline l-ui-button--small" do %>
     <div class="flex items-center gap-2">
-      <%= image_tag "layered_ui/icon_youtube.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+      <%= l_ui_icon "youtube", size: :xs %>
       <span>YouTube</span>
     </div>
   <% end %>
 
   <%= link_to "https://discord.gg/aCGqz9Bx", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline l-ui-button--small" do %>
     <div class="flex items-center gap-2">
-      <%= image_tag "layered_ui/icon_discord.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+      <%= l_ui_icon "discord", size: :xs %>
       <span>Discord</span>
     </div>
   <% end %>
 
   <%= link_to "https://x.com/UseLayeredAi", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline l-ui-button--small" do %>
     <div class="flex items-center gap-2">
-      <%= image_tag "layered_ui/icon_x.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+      <%= l_ui_icon "x", size: :xs %>
       <span>X</span>
     </div>
   <% end %>
 
   <%= link_to "https://www.linkedin.com/company/uselayeredai/", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline l-ui-button--small" do %>
     <div class="flex items-center gap-2">
-      <%= image_tag "layered_ui/icon_linkedin.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+      <%= l_ui_icon "linkedin", size: :xs %>
       <span>LinkedIn</span>
     </div>
   <% end %>
@@ -45,49 +45,49 @@
 <%= l_ui_modal(title: "Socials", id: "modal-socials", container: { class: "lg:hidden mt-4" }) do |m| %>
   <% m.trigger(class: "l-ui-button l-ui-button--outline l-ui-button--full") do %>
     <div class="flex items-center justify-center gap-2">
-      <%= image_tag "layered_ui/icon_globe.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+      <%= l_ui_icon "globe", size: :xs %>
       <span>Socials</span>
     </div>
   <% end %>
   <div class="flex flex-col gap-4">
     <%= link_to "https://www.layered.ai/", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline" do %>
       <div class="flex items-center gap-2">
-        <%= image_tag "layered_ui/icon_globe.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+        <%= l_ui_icon "globe", size: :xs %>
         <span>Website</span>
       </div>
     <% end %>
 
     <%= link_to "https://github.com/layered-ai-public/layered-ui-rails", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline" do %>
       <div class="flex items-center gap-2">
-        <%= image_tag "layered_ui/icon_github.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+        <%= l_ui_icon "github", size: :xs %>
         <span>GitHub</span>
       </div>
     <% end %>
 
     <%= link_to "https://www.youtube.com/@UseLayeredAi", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline" do %>
       <div class="flex items-center gap-2">
-        <%= image_tag "layered_ui/icon_youtube.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+        <%= l_ui_icon "youtube", size: :xs %>
         <span>YouTube</span>
       </div>
     <% end %>
 
     <%= link_to "https://discord.gg/aCGqz9Bx", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline" do %>
       <div class="flex items-center gap-2">
-        <%= image_tag "layered_ui/icon_discord.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+        <%= l_ui_icon "discord", size: :xs %>
         <span>Discord</span>
       </div>
     <% end %>
 
     <%= link_to "https://x.com/UseLayeredAi", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline" do %>
       <div class="flex items-center gap-2">
-        <%= image_tag "layered_ui/icon_x.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+        <%= l_ui_icon "x", size: :xs %>
         <span>X</span>
       </div>
     <% end %>
 
     <%= link_to "https://www.linkedin.com/company/uselayeredai/", target: "_blank", rel: "noopener noreferrer", class: "l-ui-button l-ui-button--outline" do %>
       <div class="flex items-center gap-2">
-        <%= image_tag "layered_ui/icon_linkedin.svg", class: "l-ui-icon l-ui-icon--xs", alt: "", aria: { hidden: true } %>
+        <%= l_ui_icon "linkedin", size: :xs %>
         <span>LinkedIn</span>
       </div>
     <% end %>

@@ -3,6 +3,8 @@ require "securerandom"
 module Layered
   module Ui
     module NavigationHelper
+      include IconHelper
+
       def l_ui_navigation_item(label, path, active: nil, match: :exact, icon: nil, icon_path: nil, icon_html: nil)
         is_active = active.nil? ? l_ui_navigation_item_self_active?(path, match) : active
 
@@ -106,22 +108,25 @@ module Layered
 
         if icon_html.present?
           parts << content_tag(:span, icon_html, class: "l-ui-navigation__item-icon-slot", aria: { hidden: true })
-        else
-          resolved_icon_path =
-            if icon_path.present?
-              icon_path
-            elsif icon.present?
-              "layered_ui/icon_#{icon}.svg"
-            end
-
-          if resolved_icon_path
-            parts << image_tag(resolved_icon_path, alt: "", class: "l-ui-navigation__item-icon", aria: { hidden: true })
-          end
+        elsif icon_path.present?
+          parts << l_ui_navigation_item_icon(icon_path)
+        elsif icon.present?
+          parts << l_ui_icon(icon, size: nil, class: "l-ui-navigation__item-icon")
         end
 
         parts << content_tag(:span, label, class: "l-ui-navigation__item-label")
 
         safe_join(parts)
+      end
+
+      # A local SVG is painted in the theme's foreground colour. Anything else (a
+      # photo, or an image on another host, which a mask can't load) stays an image.
+      def l_ui_navigation_item_icon(path)
+        if path.end_with?(".svg") && !path.match?(%r{\A(https?:)?//})
+          l_ui_icon(path, size: nil, class: "l-ui-navigation__item-icon")
+        else
+          image_tag(path, alt: "", class: "l-ui-navigation__item-icon", aria: { hidden: true })
+        end
       end
     end
   end
